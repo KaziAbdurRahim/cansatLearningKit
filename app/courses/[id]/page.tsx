@@ -66,17 +66,31 @@ export default function CourseDetailPage() {
       
       // If course found but missing quiz, get it from source data
       if (foundCourse) {
-        if (!foundCourse.quiz) {
-          const sourceCourse = coursesData.find((c: any) => c.id === params.id)
-          if (sourceCourse?.quiz) {
+        const sourceCourse = coursesData.find((c: any) => c.id === params.id)
+        let needsUpdate = false
+        
+        if (sourceCourse) {
+          if (!foundCourse.quiz && sourceCourse.quiz) {
             foundCourse.quiz = sourceCourse.quiz
-            // Update localStorage
-            const updatedCourses = courses.map((c: Course) => 
-              c.id === params.id ? foundCourse : c
-            )
-            localStorage.setItem('courses', JSON.stringify(updatedCourses))
+            needsUpdate = true
+          }
+          
+          if (foundCourse.price === undefined && sourceCourse.price !== undefined) {
+            foundCourse.price = sourceCourse.price
+            foundCourse.originalPrice = sourceCourse.originalPrice
+            foundCourse.currency = sourceCourse.currency
+            needsUpdate = true
           }
         }
+        
+        if (needsUpdate) {
+          // Update localStorage
+          const updatedCourses = courses.map((c: Course) => 
+            c.id === params.id ? foundCourse : c
+          )
+          localStorage.setItem('courses', JSON.stringify(updatedCourses))
+        }
+        
         setCourse(foundCourse)
       } else {
         router.push('/courses')
@@ -128,6 +142,13 @@ export default function CourseDetailPage() {
   }
 
   const handleStartQuiz = () => {
+    // Check if course is purchased
+    if (course?.price && !isPurchased) {
+      alert('Please purchase this course to take the quiz.')
+      setShowPurchase(true)
+      return
+    }
+    
     // Get quiz from course or fallback to source data
     const quiz = course?.quiz || (coursesData as any[]).find((c: any) => c.id === course?.id)?.quiz
     
@@ -143,6 +164,14 @@ export default function CourseDetailPage() {
 
   const handleDownloadCertificate = async () => {
     if (!user || !course) return
+    
+    // Check if course is purchased
+    if (course.price && !isPurchased) {
+      alert('Please purchase this course to download the certificate.')
+      setShowPurchase(true)
+      return
+    }
+    
     await generateCertificate(user.name, course.title)
   }
 
@@ -239,7 +268,10 @@ export default function CourseDetailPage() {
                           }).format(course.price || 0)}
                         </span>
                         <button
-                          onClick={() => setShowPurchase(true)}
+                          onClick={() => {
+                            console.log('Purchase button clicked', { showPurchase, coursePrice: course.price })
+                            setShowPurchase(true)
+                          }}
                           className="btn btn-primary"
                         >
                           💳 Purchase Course
@@ -249,7 +281,11 @@ export default function CourseDetailPage() {
                   )}
                   {allVideosCompleted && !progress?.quizPassed && (course.quiz || (coursesData as any[]).find((c: any) => c.id === course.id)?.quiz) && (
                     <div className="mt-4 space-y-2">
-                      {!progress?.quizCompleted ? (
+                      {!isPurchased && course.price ? (
+                        <div className="alert alert-error">
+                          <span>⚠️ You must purchase this course to take the quiz and get a certificate.</span>
+                        </div>
+                      ) : !progress?.quizCompleted ? (
                         <button
                           onClick={handleStartQuiz}
                           className="btn btn-warning w-full"
@@ -272,12 +308,20 @@ export default function CourseDetailPage() {
                     </div>
                   )}
                   {allVideosCompleted && progress?.quizPassed && (
-                    <button
-                      onClick={handleDownloadCertificate}
-                      className="btn btn-success mt-4"
-                    >
-                      🎓 Download Certificate
-                    </button>
+                    <>
+                      {!isPurchased && course.price ? (
+                        <div className="alert alert-error mt-4">
+                          <span>⚠️ You must purchase this course to download the certificate.</span>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={handleDownloadCertificate}
+                          className="btn btn-success mt-4"
+                        >
+                          🎓 Download Certificate
+                        </button>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
@@ -339,6 +383,8 @@ export default function CourseDetailPage() {
                       className="w-full h-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
+                      title={currentVideo.title}
+                      loading="lazy"
                     ></iframe>
                   </div>
 
@@ -439,7 +485,10 @@ export default function CourseDetailPage() {
       {course.price && (
         <PurchaseModal
           isOpen={showPurchase}
-          onClose={() => setShowPurchase(false)}
+          onClose={() => {
+            console.log('Closing purchase modal')
+            setShowPurchase(false)
+          }}
           onPurchase={handlePurchase}
           courseTitle={course.title}
           price={course.price}
@@ -448,8 +497,8 @@ export default function CourseDetailPage() {
         />
       )}
 
-      {/* Quiz Modal */}
-      {(course.quiz || (coursesData as any[]).find((c: any) => c.id === course.id)?.quiz) && (
+      {/* Quiz Modal - Only show if course is purchased or free */}
+      {(course.quiz || (coursesData as any[]).find((c: any) => c.id === course.id)?.quiz) && (!course.price || isPurchased) && (
         <QuizModal
           questions={(course.quiz || (coursesData as any[]).find((c: any) => c.id === course.id)?.quiz)?.questions || []}
           isOpen={showQuiz}

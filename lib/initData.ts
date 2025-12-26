@@ -11,22 +11,32 @@ export function initializeData() {
   if (!storedCourses) {
     localStorage.setItem('courses', JSON.stringify(coursesData))
   } else {
-    // Update existing courses to include quiz data if missing
-    try {
-      const existingCourses = JSON.parse(storedCourses)
-      const updatedCourses = existingCourses.map((existingCourse: any) => {
-        const sourceCourse = coursesData.find((c: any) => c.id === existingCourse.id)
-        if (sourceCourse && sourceCourse.quiz && !existingCourse.quiz) {
-          // Add quiz data if missing
-          return { ...existingCourse, quiz: sourceCourse.quiz }
-        }
-        return existingCourse
-      })
-      localStorage.setItem('courses', JSON.stringify(updatedCourses))
-    } catch (e) {
-      // If parsing fails, reset with fresh data
-      localStorage.setItem('courses', JSON.stringify(coursesData))
-    }
+      // Update existing courses to include quiz and price data if missing
+      try {
+        const existingCourses = JSON.parse(storedCourses)
+        const updatedCourses = existingCourses.map((existingCourse: any) => {
+          const sourceCourse = coursesData.find((c: any) => c.id === existingCourse.id)
+          if (sourceCourse) {
+            const updated = { ...existingCourse }
+            // Add quiz data if missing
+            if (sourceCourse.quiz && !existingCourse.quiz) {
+              updated.quiz = sourceCourse.quiz
+            }
+            // Add price data if missing
+            if (sourceCourse.price !== undefined && existingCourse.price === undefined) {
+              updated.price = sourceCourse.price
+              updated.originalPrice = sourceCourse.originalPrice
+              updated.currency = sourceCourse.currency
+            }
+            return updated
+          }
+          return existingCourse
+        })
+        localStorage.setItem('courses', JSON.stringify(updatedCourses))
+      } catch (e) {
+        // If parsing fails, reset with fresh data
+        localStorage.setItem('courses', JSON.stringify(coursesData))
+      }
   }
 
   // Initialize users
