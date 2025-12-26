@@ -1,0 +1,21 @@
+[
+  {
+    "id": "1",
+    "email": "student1@example.com",
+    "name": "John Doe",
+    "password": "hashed_password_1",
+    "verified": true,
+    "createdAt": "2024-01-15T10:00:00Z",
+    "purchasedCourses": ["1"]
+  },
+  {
+    "id": "2",
+    "email": "student2@example.com",
+    "name": "Jane Smith",
+    "password": "hashed_password_2",
+    "verified": true,
+    "createdAt": "2024-01-16T11:00:00Z",
+    "purchasedCourses": ["1", "2"]
+  }
+]
+

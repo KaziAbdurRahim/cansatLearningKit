@@ -1,0 +1,455 @@
+[
+  {
+    "id": "1",
+    "title": "Introduction to CanSat",
+    "description": "Learn the fundamentals of CanSat technology, its applications, and basic concepts. This course covers everything you need to know to get started with CanSat projects.",
+    "image": "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&h=400&fit=crop",
+    "price": 49.99,
+    "originalPrice": 79.99,
+    "currency": "USD",
+    "videos": [
+      {
+        "id": "1-1",
+        "title": "What is CanSat?",
+        "description": "Introduction to CanSat technology and its purpose",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "10:30"
+      },
+      {
+        "id": "1-2",
+        "title": "CanSat Components",
+        "description": "Understanding the basic components of a CanSat",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "12:15"
+      },
+      {
+        "id": "1-3",
+        "title": "CanSat Mission Overview",
+        "description": "Overview of typical CanSat missions and objectives",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "15:20"
+      },
+      {
+        "id": "1-4",
+        "title": "Getting Started with Your First CanSat",
+        "description": "Step-by-step guide to building your first CanSat",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "18:45"
+      }
+    ],
+    "quiz": {
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does CanSat stand for?",
+          "options": [
+            "Can Satellite",
+            "Can-sized Satellite",
+            "Canadian Satellite",
+            "Canned Satellite"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q2",
+          "question": "What is the typical size of a CanSat?",
+          "options": [
+            "350ml can",
+            "500ml can",
+            "1 liter can",
+            "2 liter can"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "q3",
+          "question": "Which of the following is NOT a typical CanSat component?",
+          "options": [
+            "Microcontroller",
+            "Sensors",
+            "Parachute",
+            "Rocket engine"
+          ],
+          "correctAnswer": 3
+        },
+        {
+          "id": "q4",
+          "question": "What is the primary purpose of a CanSat mission?",
+          "options": [
+            "To reach orbit",
+            "To collect data during descent",
+            "To communicate with other satellites",
+            "To take photographs of Earth"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q5",
+          "question": "At what altitude are CanSats typically released?",
+          "options": [
+            "100-500 meters",
+            "500-1000 meters",
+            "1-2 kilometers",
+            "Above 10 kilometers"
+          ],
+          "correctAnswer": 2
+        },
+        {
+          "id": "q6",
+          "question": "What type of data do CanSats commonly collect?",
+          "options": [
+            "Temperature and pressure",
+            "GPS coordinates",
+            "Acceleration data",
+            "All of the above"
+          ],
+          "correctAnswer": 3
+        },
+        {
+          "id": "q7",
+          "question": "What is the main communication method used by CanSats?",
+          "options": [
+            "WiFi",
+            "Bluetooth",
+            "Radio frequency (RF)",
+            "Satellite communication"
+          ],
+          "correctAnswer": 2
+        },
+        {
+          "id": "q8",
+          "question": "How is a CanSat typically deployed?",
+          "options": [
+            "Rocket launch",
+            "High-altitude balloon",
+            "Drone drop",
+            "All of the above"
+          ],
+          "correctAnswer": 3
+        },
+        {
+          "id": "q9",
+          "question": "What is the typical descent speed of a CanSat?",
+          "options": [
+            "Free fall",
+            "5-10 m/s with parachute",
+            "20-30 m/s",
+            "50+ m/s"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q10",
+          "question": "What is the main educational goal of CanSat projects?",
+          "options": [
+            "To build actual satellites",
+            "To learn space technology hands-on",
+            "To compete in competitions",
+            "To study rocket science"
+          ],
+          "correctAnswer": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "2",
+    "title": "Telemetry Basics",
+    "description": "Master the art of data transmission and reception. Learn how to collect, transmit, and analyze telemetry data from your CanSat.",
+    "image": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&h=400&fit=crop",
+    "price": 59.99,
+    "originalPrice": 89.99,
+    "currency": "USD",
+    "videos": [
+      {
+        "id": "2-1",
+        "title": "Understanding Telemetry",
+        "description": "Introduction to telemetry systems and data transmission",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "11:00"
+      },
+      {
+        "id": "2-2",
+        "title": "Data Collection Methods",
+        "description": "How to collect sensor data from your CanSat",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "13:30"
+      },
+      {
+        "id": "2-3",
+        "title": "Transmission Protocols",
+        "description": "Learn about different transmission protocols used in CanSat",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "14:20"
+      }
+    ],
+    "quiz": {
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is telemetry?",
+          "options": [
+            "Remote measurement and reporting of data",
+            "Local data storage",
+            "Video transmission",
+            "Audio recording"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "q2",
+          "question": "Which frequency band is commonly used for CanSat telemetry?",
+          "options": [
+            "2.4 GHz",
+            "433 MHz",
+            "915 MHz",
+            "Both B and C"
+          ],
+          "correctAnswer": 3
+        },
+        {
+          "id": "q3",
+          "question": "What is the typical range of CanSat telemetry transmission?",
+          "options": [
+            "100 meters",
+            "1-5 kilometers",
+            "10-20 kilometers",
+            "50+ kilometers"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q4",
+          "question": "What type of antenna is commonly used for ground stations?",
+          "options": [
+            "Omnidirectional",
+            "Yagi antenna",
+            "Dipole antenna",
+            "All of the above"
+          ],
+          "correctAnswer": 3
+        },
+        {
+          "id": "q5",
+          "question": "What does RSSI stand for?",
+          "options": [
+            "Received Signal Strength Indicator",
+            "Radio Signal Strength Index",
+            "Remote Sensor Signal Input",
+            "Real-time Signal Status Indicator"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "q6",
+          "question": "Which modulation technique is commonly used in CanSat telemetry?",
+          "options": [
+            "AM",
+            "FM",
+            "FSK (Frequency Shift Keying)",
+            "QAM"
+          ],
+          "correctAnswer": 2
+        },
+        {
+          "id": "q7",
+          "question": "What is the purpose of data encoding in telemetry?",
+          "options": [
+            "To compress data",
+            "To ensure reliable transmission",
+            "To encrypt data",
+            "To format data for display"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q8",
+          "question": "What is packet loss in telemetry?",
+          "options": [
+            "Loss of data packets during transmission",
+            "Loss of power",
+            "Loss of signal",
+            "Loss of antenna"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "q9",
+          "question": "What is the typical data rate for CanSat telemetry?",
+          "options": [
+            "1-10 bps",
+            "100-9600 bps",
+            "1-10 Mbps",
+            "100+ Mbps"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q10",
+          "question": "Why is error detection important in telemetry?",
+          "options": [
+            "To identify corrupted data",
+            "To improve signal strength",
+            "To increase transmission range",
+            "To reduce power consumption"
+          ],
+          "correctAnswer": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "3",
+    "title": "Ground Station Setup",
+    "description": "Set up and configure your ground station to receive and process data from your CanSat. Learn about antennas, receivers, and data processing software.",
+    "image": "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800&h=400&fit=crop",
+    "price": 69.99,
+    "originalPrice": 99.99,
+    "currency": "USD",
+    "videos": [
+      {
+        "id": "3-1",
+        "title": "Ground Station Overview",
+        "description": "Introduction to ground station components and setup",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "12:00"
+      },
+      {
+        "id": "3-2",
+        "title": "Antenna Configuration",
+        "description": "How to set up and configure antennas for optimal reception",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "16:15"
+      },
+      {
+        "id": "3-3",
+        "title": "Receiver Setup",
+        "description": "Configuring receivers and data acquisition systems",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "14:45"
+      },
+      {
+        "id": "3-4",
+        "title": "Data Processing Software",
+        "description": "Using software to process and visualize CanSat data",
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "duration": "17:30"
+      }
+    ],
+    "quiz": {
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the primary function of a ground station?",
+          "options": [
+            "To launch the CanSat",
+            "To receive and process telemetry data",
+            "To control the CanSat remotely",
+            "To store the CanSat"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q2",
+          "question": "Which component is essential for receiving CanSat signals?",
+          "options": [
+            "Transmitter",
+            "Receiver",
+            "Battery",
+            "Display screen"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q3",
+          "question": "What is the optimal height for a ground station antenna?",
+          "options": [
+            "Ground level",
+            "1-2 meters",
+            "As high as possible",
+            "Underground"
+          ],
+          "correctAnswer": 2
+        },
+        {
+          "id": "q4",
+          "question": "What does a Yagi antenna provide?",
+          "options": [
+            "Omnidirectional coverage",
+            "Directional gain",
+            "Lower power consumption",
+            "Smaller size"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q5",
+          "question": "What software is commonly used for CanSat data visualization?",
+          "options": [
+            "Microsoft Excel",
+            "Python with matplotlib",
+            "LabVIEW",
+            "All of the above"
+          ],
+          "correctAnswer": 3
+        },
+        {
+          "id": "q6",
+          "question": "What is the purpose of a data logger in a ground station?",
+          "options": [
+            "To transmit data",
+            "To record received telemetry",
+            "To process images",
+            "To control antennas"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q7",
+          "question": "What is antenna polarization?",
+          "options": [
+            "The direction the antenna points",
+            "The orientation of the electromagnetic wave",
+            "The power output",
+            "The frequency range"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q8",
+          "question": "Why is line-of-sight important for ground stations?",
+          "options": [
+            "For visual tracking",
+            "For optimal radio communication",
+            "For safety",
+            "For power efficiency"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q9",
+          "question": "What is the typical setup time for a ground station?",
+          "options": [
+            "5 minutes",
+            "15-30 minutes",
+            "1-2 hours",
+            "Half a day"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "id": "q10",
+          "question": "What should be checked before a CanSat mission?",
+          "options": [
+            "Battery levels",
+            "Antenna connections",
+            "Software configuration",
+            "All of the above"
+          ],
+          "correctAnswer": 3
+        }
+      ]
+    }
+  }
+]
+
